@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local mock database
+/data/
+/playwright-report/
+/test-results/
+/docs/lighthouse/*.json

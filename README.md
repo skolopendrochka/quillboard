@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quillboard
 
-## Getting Started
+Мастерская промпт-инжиниринга: короткие приёмы, общая библиотека шаблонов и кабинет, где шаблон собирается в редакторе с подсветкой разметки.
 
-First, run the development server:
+Репозиторий: https://github.com/skolopendrochka/quillboard
+
+## Стек
+
+- Next.js и TypeScript
+- Учебный REST API в `src/app/api` (mock-сервер на файле `data/board.json`)
+- Vitest для модулей и Playwright для сценария в браузере
+
+## Как открыть
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт откроется на http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Демонстрационный вход: `reader@quillboard.dev` / `Inkline-48`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Разделы
 
-## Learn More
+| Путь | Что внутри |
+| --- | --- |
+| `/` | Вход в мастерскую и список приёмов |
+| `/patterns` | Каталог техник |
+| `/library` | Поиск, избранное и карточки шаблонов |
+| `/sandbox` | Подстановка `{{переменных}}` |
+| `/enter` | Вход и регистрация с проверкой полей |
+| `/desk` | Форма нового шаблона и редактор |
 
-To learn more about Next.js, take a look at the following resources:
+## Подсветка
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Редактор заменяет обычное текстовое поле и отмечает заголовки `##`, разделитель `—`, стрелку `→`, XML-теги, `{{переменные}}`, слова ЗАГЛАВНЫМИ, знаки `∈ ∩ ∪ ¬ ⊕`, код в обратных кавычках и блоки, JSON-пары и декораторы `+++Format`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Проверки
 
-## Deploy on Vercel
+```bash
+npm test
+npm run test:e2e
+npm run build
+npm run lighthouse
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Отчёт Lighthouse лежит в `docs/lighthouse.md`. Редактор и предпросмотр песочницы загружаются отдельными чанками (`next/dynamic`), production-сборка Next.js убирает неиспользуемый код.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Доступность: пропуск к содержанию, подписи полей, сообщения об ошибках через `role="alert"`, видимый фокус, контрастный текст и курсор-указатель на кнопках и ссылках.
